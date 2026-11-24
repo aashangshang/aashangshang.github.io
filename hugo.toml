@@ -58,7 +58,7 @@ buildFuture = false
     Content = """
 这里是我的数字花园：写技术笔记，也写读书和生活的边角料。
 
-按 `Ctrl / ⌘ + K` 可以全文搜索；想翻旧文就去「归档」。
+按 Ctrl + K 可以全文搜索；想翻旧文就去「归档」。
 """
 
   # 社交图标，name 必须是主题内置图标名（github / email / rss / zhihu / bilibili ...）
