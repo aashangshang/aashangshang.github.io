@@ -1,0 +1,148 @@
+# =====================================================================
+#  站点基础配置（改完在本地跑一次：hugo server）
+# =====================================================================
+
+# 站点地址：部署到 username.github.io 仓库时，把 yourname 换成你的 GitHub 用户名
+baseURL = "https://yourname.github.io/"
+title = "拾光札记"
+theme = "PaperMod"
+
+locale = "zh-CN"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true          # 中文按字计算字数 / 阅读时间
+enableEmoji = true
+enableRobotsTXT = true
+
+buildDrafts = false            # 线上不发布 draft: true 的文章
+buildFuture = false
+
+# 每页文章数
+[pagination]
+  pagerSize = 8
+
+# 首页额外输出 JSON，供站内搜索使用
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  term = ["HTML", "RSS"]
+
+# =====================================================================
+#  主题参数
+# =====================================================================
+[params]
+  env = "production"           # 非 production 时页面会带 noindex，不会被搜索引擎收录
+  description = "记录技术、阅读与生活的个人空间"
+  keywords = ["Hugo", "GitHub Pages", "博客", "笔记", "技术"]
+  author = "你的名字"
+  DateFormat = "2006-01-02"
+
+  defaultTheme = "auto"        # auto / light / dark
+  ShowReadingTime = true
+  ShowWordCount = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true      # 文末上一篇 / 下一篇
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true               # 显示文章目录
+  TocOpen = false              # 目录默认折叠
+  ShowRssButtonInSectionTermList = true
+  ShowFullTextinRSS = true
+  disableSpecial1stPost = true # 首页第一篇文章不做特殊大卡片
+  disableScrollToTop = false
+  disableAnchoredHeadings = false
+  hideAuthor = false
+
+  # 首页顶部的自我介绍
+  [params.homeInfoParams]
+    Title = "你好，我是 你的名字 👋"
+    Content = """
+这里是我的数字花园：写技术笔记，也写读书和生活的边角料。
+
+按 `Ctrl / ⌘ + K` 可以全文搜索；想翻旧文就去「归档」。
+"""
+
+  # 社交图标，name 必须是主题内置图标名（github / email / rss / zhihu / bilibili ...）
+  [[params.socialIcons]]
+    name = "github"
+    title = "GitHub"
+    url = "https://github.com/yourname"
+  [[params.socialIcons]]
+    name = "email"
+    title = "Email"
+    url = "mailto:you@example.com"
+  [[params.socialIcons]]
+    name = "rss"
+    title = "RSS"
+    url = "/index.xml"
+
+  [params.assets]
+    favicon = "favicon.svg"
+    favicon16x16 = "favicon.svg"
+    favicon32x32 = "favicon.svg"
+    apple_touch_icon = "favicon.svg"
+    safari_pinned_tab = "favicon.svg"
+    theme_color = "#1d1e20"
+    disableHLJS = false
+    disableFingerprinting = false
+
+  # 每篇文章底部的「编辑此页」入口
+  [params.editPost]
+    URL = "https://github.com/yourname/yourname.github.io/edit/main/content/"
+    Text = "编辑此页"
+    appendFilePath = true
+
+# =====================================================================
+#  导航菜单
+# =====================================================================
+[[menu.main]]
+  identifier = "home"
+  name = "首页"
+  url = "/"
+  weight = 10
+
+[[menu.main]]
+  identifier = "posts"
+  name = "文章"
+  url = "/posts/"
+  weight = 20
+
+[[menu.main]]
+  identifier = "tags"
+  name = "标签"
+  url = "/tags/"
+  weight = 30
+
+[[menu.main]]
+  identifier = "archives"
+  name = "归档"
+  url = "/archives/"
+  weight = 40
+
+[[menu.main]]
+  identifier = "search"
+  name = "搜索"
+  url = "/search/"
+  weight = 50
+
+[[menu.main]]
+  identifier = "about"
+  name = "关于"
+  url = "/about/"
+  weight = 60
+
+# =====================================================================
+#  Markdown 渲染
+# =====================================================================
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true              # 允许在文章里直接写 HTML
+  [markup.highlight]
+    noClasses = false          # 必须为 false，否则主题的代码高亮样式会失效
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    tabWidth = 4
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
