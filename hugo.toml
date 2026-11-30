@@ -2,8 +2,8 @@
 #  站点基础配置（改完在本地跑一次：hugo server）
 # =====================================================================
 
-# 站点地址：部署到 username.github.io 仓库时，把 yourname 换成你的 GitHub 用户名
-baseURL = "https://yourname.github.io/"
+# 站点地址
+baseURL = "https://aashangshang.github.io/"
 title = "拾光札记"
 theme = "PaperMod"
 
@@ -33,7 +33,7 @@ buildFuture = false
   env = "production"           # 非 production 时页面会带 noindex，不会被搜索引擎收录
   description = "记录技术、阅读与生活的个人空间"
   keywords = ["Hugo", "GitHub Pages", "博客", "笔记", "技术"]
-  author = "你的名字"
+  author = "aashangshang"
   DateFormat = "2006-01-02"
 
   defaultTheme = "auto"        # auto / light / dark
@@ -54,22 +54,19 @@ buildFuture = false
 
   # 首页顶部的自我介绍
   [params.homeInfoParams]
-    Title = "你好，我是 你的名字 👋"
+    Title = "你好，我是 aashangshang 👋"
     Content = """
 这里是我的数字花园：写技术笔记，也写读书和生活的边角料。
 
 按 Ctrl + K 可以全文搜索；想翻旧文就去「归档」。
 """
 
-  # 社交图标，name 必须是主题内置图标名（github / email / rss / zhihu / bilibili ...）
+  # 社交图标，name 必须是主题内置图标名（github / email / rss / zhihu / bilibili / x ...）
+  # 想加邮箱就照着 github 那块复制三行，name 写 "email"，url 写 "mailto:你的邮箱"
   [[params.socialIcons]]
     name = "github"
     title = "GitHub"
-    url = "https://github.com/yourname"
-  [[params.socialIcons]]
-    name = "email"
-    title = "Email"
-    url = "mailto:you@example.com"
+    url = "https://github.com/aashangshang"
   [[params.socialIcons]]
     name = "rss"
     title = "RSS"
@@ -87,7 +84,7 @@ buildFuture = false
 
   # 每篇文章底部的「编辑此页」入口
   [params.editPost]
-    URL = "https://github.com/yourname/yourname.github.io/edit/main/content/"
+    URL = "https://github.com/aashangshang/aashangshang.github.io/edit/main/content/"
     Text = "编辑此页"
     appendFilePath = true
 
